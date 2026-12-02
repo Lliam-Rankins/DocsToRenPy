@@ -8,4 +8,4 @@ WORKDIR /opt/app
 COPY . .
 
 # Run ruff when LINT=true or pytest when TEST=true
-CMD if [ "$LINT" = "true" ]; then ruff check .; elif [ "$TEST" = "true" ]; then python -m pytest; fi
+CMD if [ "$LINT" = "true" ]; then ruff check --select E4,E7,E9,F .; elif [ "$TEST" = "true" ]; then python -m pytest; fi

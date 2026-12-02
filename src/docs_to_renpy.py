@@ -172,7 +172,7 @@ def characterLine(line):
         # Text Cleaning
         character_name = lowercaseAndUnderscore(character_name)
         emotion = lowercaseAndUnderscore(emotion) if emotion else "[EMOTION]"
-        dialogue, bold_text = replaceTextRules(dialogue)
+        dialogue, _ = replaceTextRules(dialogue)
 
         # Narator Line
         if character_name == "Narration" or character_name == "narration":
@@ -217,7 +217,6 @@ def characterLine(line):
 
 def gotoLine(line):
     # Globals Used
-    global past_character_name
     global current_file
 
     # \[Go to Scene: Receive Plea Deal \#1\]
@@ -248,7 +247,6 @@ def gotoLine(line):
 
 def notebookLine(line):
     # Globals Used
-    global past_character_name
     global current_file
 
     # \[Notebook Entry Added: “...”\]
@@ -311,7 +309,6 @@ def glossaryLine(line):
 
 def showMapLine(line):
     # Globals Used
-    global past_character_name
     global current_file
 
     # \[Show Map\]
@@ -349,7 +346,7 @@ def soundLine(line):
         additional_spaces = " " * 8 if spaces else ""
 
         # Grab Sound Type, lowercase it
-        sound_type = match.group(3);
+        sound_type = match.group(3)
         sound_type = sound_type.lower()
 
         # Grab the Sound Name, lowercase and underline it
@@ -375,6 +372,7 @@ def soundLine(line):
 def subLableLine(line):
     # Globals Used
     global current_file
+    global past_character_name
 
     # ### Subscene: Bus Talk
 
@@ -458,7 +456,7 @@ def transform_text(input_text, directory):
             past_character_name = "[PAST_CHARACTER_NAME]"
 
             label_name = lowercaseAndUnderscore(label_name)
-            label_name = removeOddCharacters(label_name);
+            label_name = removeOddCharacters(label_name)
 
             # Create the filename
             os.makedirs(directory, exist_ok=True)
@@ -515,7 +513,8 @@ def transform_text(input_text, directory):
                 pass # If True, skip the rest of the checks
 
             # Comment Line (Line could not be parsed)
-            else: commentLine(line)
+            else:
+                commentLine(line)
 
     # Close the last file if it's open
     if current_file:
@@ -528,23 +527,23 @@ def filename_file():
     global sound_names
 
     # Create filename file
-    filename = f"filenames.txt"
+    filename = "filenames.txt"
     current_file = open(filename, 'w')
 
     # Add Background Names
-    current_file.write(f"Background Names\n\n")
+    current_file.write("Background Names\n\n")
     for background in background_names:
         current_file.write(f"-{background}\n")
-    current_file.write(f"\n")
+    current_file.write("\n")
 
     # Add Character/Emotion Combinations
-    current_file.write(f"Character Emotion Combos\n\n")
+    current_file.write("Character Emotion Combos\n\n")
     for character_emotion in character_names_and_emotions:
         current_file.write(f"-{character_emotion}\n")
-    current_file.write(f"\n")
+    current_file.write("\n")
 
     # Add Sound Names
-    current_file.write(f"Sounds\n\n")
+    current_file.write("Sounds\n\n")
     for sound in sound_names:
         current_file.write(f"-{sound}\n")
 

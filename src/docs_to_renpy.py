@@ -346,7 +346,7 @@ def soundLine(line):
         additional_spaces = " " * 8 if spaces else ""
 
         # Grab Sound Type, lowercase it
-        sound_type = match.group(3);
+        sound_type = match.group(3)
         sound_type = sound_type.lower()
 
         # Grab the Sound Name, lowercase and underline it
@@ -456,7 +456,7 @@ def transform_text(input_text, directory):
             past_character_name = "[PAST_CHARACTER_NAME]"
 
             label_name = lowercaseAndUnderscore(label_name)
-            label_name = removeOddCharacters(label_name);
+            label_name = removeOddCharacters(label_name)
 
             # Create the filename
             os.makedirs(directory, exist_ok=True)

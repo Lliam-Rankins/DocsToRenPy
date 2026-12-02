@@ -1,10 +1,5 @@
 import io
-import sys
-from pathlib import Path
 import pytest
-
-# Ensure src directory is on sys.path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import docs_to_renpy
 

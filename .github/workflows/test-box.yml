@@ -2,13 +2,21 @@ name: Test-Box
 
 on:
   push:
-    branches: [master, main]
+    branches: [master, main, dev, release, "release/**"]
   pull_request:
-    branches: [master, main]
+    branches: [master, main, dev, release, "release/**"]
     types: ["opened", "reopened", "synchronize"]
   # Temp for testing functionality
   workflow_dispatch:
 
 jobs:
   Call-Test-Box:
+    permissions:
+      contents: read
+      packages: write
     uses: Lliam-Rankins/test-box/.github/workflows/central-test.yml@master
+    with:
+      enable_lint: true
+      enable_deploy: false
+      release_only: false
+    secrets: inherit
